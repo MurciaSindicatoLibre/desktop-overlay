@@ -4,6 +4,10 @@ A Windows desktop overlay that displays your existing Macro Deck web client with
 
 **Preview:** source code is public; the plugin is not available in the Macro Deck Store yet. The Store listing and first reviewed build are being prepared. This is an independent community plugin maintained by MurciaSindicatoLibre.
 
+<a href="https://macro-deck.app/store/io.github.murciasindicatolibre.desktop-overlay"><img alt="Open in the Macro Deck Store" src="https://assets.macro-deck.app/branding/Open%20in%20the%20Macro%20Deck%20Store%20Badge%20Dark.png" height="56"></a>
+
+The Store link becomes available after the first version is approved and published.
+
 [Spanish usage guide](docs/USO-ES.md) · [Testing](docs/TESTING.md) · [Privacy](docs/PRIVACY.md) · [Third party notices](THIRD-PARTY.md)
 
 ## What it does
@@ -71,6 +75,6 @@ MIT. See [LICENSE](LICENSE) and [third party notices](THIRD-PARTY.md).
 
 Package id: `io.github.murciasindicatolibre.desktop-overlay`. Publisher: `MurciaSindicatoLibre`.
 
-The official release workflow sends builds to the Macro Deck Creator Portal. The portal reviews and signs Store packages. A GitHub source publication, a passing test report or a locally packed unsigned artifact does not establish Store approval. The official Store badge will be added once the project listing is configured.
+The official release workflow sends builds to the Macro Deck Creator Portal. The portal reviews and signs Store packages. A GitHub source publication, a passing test report or a locally packed unsigned artifact does not establish Store approval.
 
 No AI service runs in this plugin. The manifest declares AI-assisted text and icon assets. No personal desktop screenshots, profiles or credentials are included in this repository.
