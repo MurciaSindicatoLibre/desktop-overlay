@@ -55,7 +55,9 @@ Candidate SHA-256: `48B770D566F543A12CE205EAC892F9FB0A65F46F8F697758B059853C3520
 
 Native Windows checks using mouse and keyboard covered saving two placements with different positions and scales, loading the original placement, locking movement and resizing, and starting and pausing the countdown while locked. The paired development widget opened the updated companion with its existing authenticated profile; both saved layouts and the lock survived reopening. The panel was left unlocked.
 
-The same scripts were built into the existing Tauri desktop client. Its session and previous placement survived the executable update. Saving a placement, confirming an update by keyboard, reopening, and checking the saved placement and lock passed. The new menu's touch interaction, deletion through the UI, and a fresh touch pass-through regression have not been exercised in this candidate. Earlier touchscreen checks above concern the preceding implementation and do not replace these checks.
+The same scripts were built into the existing Tauri desktop client. Its session and previous placement survived the executable update. Saving a placement, confirming an update by keyboard, reopening, and checking the saved placement and lock passed.
+
+The account holder subsequently confirmed the following touchscreen checks on that installed Tauri client: opening the layouts menu and saving a layout; moving and resizing the group and recovering both from the saved layout; blocking movement while keeping countdown start/pause functional; unlocking and moving again; dragging File Explorer through an empty area while widgets stayed above it; and closing/reopening the panel with the saved layout still available and recoverable. These checks supplement the developer's mouse/keyboard checks. They do not establish a signed Store installation test or a separate touch test of the public plugin artifact. Deletion through the UI remains untested; targeted removal is covered by the model tests.
 
 Policies were fetched again after the changes. No dependency or permission changes were introduced.
 
