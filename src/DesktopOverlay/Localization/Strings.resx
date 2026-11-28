@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- The default-language file. Every translation is checked against it and the fallback chain ends
+       here, so it is required even for a plugin that ships one language. Add a language by adding
+       Localization/Strings.<culture>.resx beside it (Strings.de.resx, Strings.pt-BR.resx).
+       A dotted key becomes a nested class: Actions.LogMessage.Name is Strings.Actions.LogMessage.Name(). -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Actions.Show.Name">
+    <value>Show transparent panel</value>
+  </data>
+  <data name="Widget.Description">
+    <value>Open or close a transparent desktop panel on this Windows computer.</value>
+  </data>
+  <data name="Widget.Hint">
+    <value>Tap to open or close</value>
+  </data>
+  <data name="Actions.Hide.Name">
+    <value>Close transparent panel</value>
+  </data>
+  <data name="Widget.Name">
+    <value>Transparent panel</value>
+  </data>
+  <data name="Errors.Launch">
+    <value>The panel could not be opened or closed. Check the plugin installation and its log.</value>
+  </data>
+  <data name="Actions.Toggle.Name">
+    <value>Toggle transparent panel</value>
+  </data>
+</root>

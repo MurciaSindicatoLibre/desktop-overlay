@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schemas.macro-deck.app/plugin-manifest-v1.schema.json",
+  "manifestVersion": 1,
+  "id": "io.github.murciasindicatolibre.desktop-overlay",
+  "name": "Desktop Overlay",
+  "version": "0.1.0-beta.1",
+  "description": "Transparent movable desktop panel for Macro Deck on Windows.",
+  "icon": "Assets/icon.svg",
+  "permissions": ["process:spawn", "net:outbound"],
+  "ai": { "interaction": false, "generatedContent": false, "generatedAssets": true },
+  "entrypoints": {
+    "win-x64": {
+      "executable": "runtimes/win-x64/DesktopOverlay.dll",
+      "runtime": {
+        "kind": "FrameworkDependent",
+        "dotnetVersion": "10.0"
+      }
+    }
+  },
+  "publisher": {
+    "name": "MurciaSindicatoLibre"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/MurciaSindicatoLibre/desktop-overlay",
+  "compatibility": {
+    "macroDeck": ">=3.0.5"
+  }
+}
