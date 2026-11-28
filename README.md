@@ -19,6 +19,8 @@ The Store link becomes available after the first version is approved and publish
 - Keep the normal Macro Deck web-client authentication, widgets and settings.
 - Close the owned overlay process when the plugin stops.
 - English and Spanish interface.
+- Save up to 20 named layouts with the panel's position and scale. Load, update or delete them from the layouts control.
+- Lock dragging and resizing while keeping widgets active. Deliberately loading a saved layout remains available.
 
 ## Requirements and limits
 
@@ -41,6 +43,9 @@ Once a reviewed Store build is available:
 3. Leave deck editing mode and press the widget to open the overlay.
 4. Sign in or pair the web client in the new window. Never post your password or pairing code in an issue.
 5. Use the Move and Resize controls. Press the widget again to close the overlay.
+6. Open **▦ Layouts and placement** to save the current placement with a name, load a saved layout or lock placement. Updating and deleting a saved layout require a second confirming press.
+
+Layouts and the lock setting are private to this web-client profile and survive closing the panel. They save the group placement and scale, not copies of widgets, accounts or deck contents. Relative edge positions adapt to the available monitor area; the block is reduced if necessary to keep it on screen.
 
 The headless plugin uses the .NET 10 runtime provided by Macro Deck. Its companion includes the Windows Desktop runtime restored from public NuGet packages. End users do not need the .NET SDK. WebView2 Runtime is required separately and is not silently installed.
 
@@ -52,9 +57,10 @@ Use Windows with .NET SDK 10.0.404 and the official `MacroDeck.Plugin.Cli` 3.1.0
 dotnet restore DesktopOverlay.slnx --configfile NuGet.config
 dotnet build DesktopOverlay.slnx --no-restore
 dotnet test DesktopOverlay.slnx --no-restore
+node --test tests/panel-layouts.test.cjs
 macrodeck-plugin build --source src/DesktopOverlay --output artifacts
-macrodeck-plugin validate --artifact artifacts/io.github.murciasindicatolibre.desktop-overlay-0.1.0-beta.1.macroDeckPlugin --level publication
-macrodeck-plugin test --artifact artifacts/io.github.murciasindicatolibre.desktop-overlay-0.1.0-beta.1.macroDeckPlugin
+macrodeck-plugin validate --artifact artifacts/io.github.murciasindicatolibre.desktop-overlay-0.1.0-beta.2.macroDeckPlugin --level publication
+macrodeck-plugin test --artifact artifacts/io.github.murciasindicatolibre.desktop-overlay-0.1.0-beta.2.macroDeckPlugin
 ```
 
 The plugin project builds `src/DesktopOverlay.Window` from source and packages it under `runtimes/win-x64/Companion`. Do not commit compiled binaries or a WebView2 profile. The Store release workflow uses a Windows runner because this companion cannot be built and tested as a generic Linux plugin.

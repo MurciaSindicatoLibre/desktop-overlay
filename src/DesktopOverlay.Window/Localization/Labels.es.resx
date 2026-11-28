@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- The default-language file. Every translation is checked against it and the fallback chain ends
        here, so it is required even for a plugin that ships one language. Add a language by adding
@@ -40,4 +40,28 @@
   <data name="MoveLabel">
     <value>Mover todos los widgets</value>
   </data>
+  <data name="Layouts"><value>Distribuciones y colocación</value></data>
+  <data name="LockPlacement"><value>Bloquear colocación</value></data>
+  <data name="LockHint"><value>Impide arrastrar y cambiar el tamaño. Los widgets siguen funcionando y puedes cargar una distribución guardada.</value></data>
+  <data name="LockedMove"><value>🔒 Bloqueado</value></data>
+  <data name="PlacementLocked"><value>Colocación bloqueada</value></data>
+  <data name="PlacementUnlocked"><value>Colocación desbloqueada</value></data>
+  <data name="LayoutName"><value>Nombre de la nueva distribución</value></data>
+  <data name="SaveLayout"><value>Guardar colocación actual</value></data>
+  <data name="NoLayouts"><value>Todavía no hay distribuciones guardadas.</value></data>
+  <data name="UseLayout"><value>Usar</value></data>
+  <data name="UpdateLayout"><value>Actualizar</value></data>
+  <data name="RemoveLayout"><value>Eliminar</value></data>
+  <data name="ConfirmUpdate"><value>Confirmar cambio</value></data>
+  <data name="ConfirmRemove"><value>Confirmar borrado</value></data>
+  <data name="Cancel"><value>Cancelar</value></data>
+  <data name="ConfirmLayoutChange"><value>Pulsa de nuevo para confirmar</value></data>
+  <data name="LayoutSaved"><value>Distribución guardada</value></data>
+  <data name="LayoutUpdated"><value>Distribución actualizada</value></data>
+  <data name="LayoutRemoved"><value>Distribución eliminada</value></data>
+  <data name="LayoutNameError"><value>Escribe un nombre de entre 1 y 40 caracteres.</value></data>
+  <data name="LayoutDuplicate"><value>Ese nombre ya existe. Usa Actualizar en la distribución guardada.</value></data>
+  <data name="LayoutLimit"><value>Puedes guardar hasta 20 distribuciones. Elimina una para añadir otra.</value></data>
+  <data name="LayoutStorageError"><value>No se pudo guardar el cambio en este perfil. Vuelve a intentarlo.</value></data>
+  <data name="LayoutMissing"><value>Esta distribución ya no está disponible.</value></data>
 </root>

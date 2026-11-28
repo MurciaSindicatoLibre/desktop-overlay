@@ -61,10 +61,20 @@ internal sealed class OverlayWindow : System.Windows.Window, IDisposable
 			var directory = Path.Combine(AppContext.BaseDirectory, "Scripts");
 			var labels = JsonSerializer.Serialize(new
 			{
-				move = Label("Move"), moveLabel = Label("MoveLabel"), close = Label("Close"), resize = Label("Resize"), error = Label("Error")
+				move = Label("Move"), moveLabel = Label("MoveLabel"), close = Label("Close"), resize = Label("Resize"), error = Label("Error"),
+				layouts = Label("Layouts"), lockPlacement = Label("LockPlacement"), lockHint = Label("LockHint"),
+				lockedMove = Label("LockedMove"), placementLocked = Label("PlacementLocked"), placementUnlocked = Label("PlacementUnlocked"),
+				layoutName = Label("LayoutName"), saveLayout = Label("SaveLayout"), noLayouts = Label("NoLayouts"),
+				useLayout = Label("UseLayout"), updateLayout = Label("UpdateLayout"), removeLayout = Label("RemoveLayout"),
+				confirmUpdate = Label("ConfirmUpdate"), confirmRemove = Label("ConfirmRemove"), cancel = Label("Cancel"),
+				confirmLayoutChange = Label("ConfirmLayoutChange"), layoutSaved = Label("LayoutSaved"), layoutUpdated = Label("LayoutUpdated"),
+				layoutRemoved = Label("LayoutRemoved"), layoutNameError = Label("LayoutNameError"), layoutDuplicate = Label("LayoutDuplicate"),
+				layoutLimit = Label("LayoutLimit"), layoutStorageError = Label("LayoutStorageError"), layoutMissing = Label("LayoutMissing")
 			});
 			var script = "window.DesktopOverlayLabels = " + labels + ";\n" + File.ReadAllText(Path.Combine(directory, "bridge.js")) + "\n"
 				+ File.ReadAllText(Path.Combine(directory, "panel-geometry.js")) + "\n"
+				+ File.ReadAllText(Path.Combine(directory, "panel-layouts.js")) + "\n"
+				+ File.ReadAllText(Path.Combine(directory, "layout-menu.js")) + "\n"
 				+ File.ReadAllText(Path.Combine(directory, "window.js"));
 			await core.AddScriptToExecuteOnDocumentCreatedAsync(script);
 			core.Navigate(Client);
