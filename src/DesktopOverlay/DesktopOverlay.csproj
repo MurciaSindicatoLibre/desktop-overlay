@@ -29,6 +29,8 @@
         <PackageReference Include="MacroDeck.Plugin.Hosting" />
         <PackageReference Include="MacroDeck.Plugin.Serilog" />
         <PackageReference Include="MacroDeck.Sdk" />
+        <!-- The Store inventories this project; companion assets are published separately. -->
+        <PackageReference Include="Microsoft.Web.WebView2" ExcludeAssets="all" />
     </ItemGroup>
 
     <!-- The SDK reads the manifest from the content root at startup and resolves the icon path against
