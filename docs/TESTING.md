@@ -22,3 +22,22 @@ Before a Store release, run publication validation and conformance on the final 
 10. Repeat affected tests after Macro Deck, WebView2 or plugin dependency changes.
 
 System Media, CPU/RAM indicators and countdown were exercised. A standalone YouTube Music integration has not been validated. Do not advertise that additional integration as tested.
+
+## Publication preparation — 2026-11-28
+
+The Windows x64 `0.1.0-beta.1` candidate built without warnings, passed all six automated tests, and passed publication validation with no errors or warnings. Official conformance suite 1.3.0 reported 33 passed, 0 failed and 17 skipped; MDC0201 passed. Skips concern capabilities or scenarios the suite does not exercise for this artifact.
+
+Candidate SHA-256: `A721B19760CD3F80364D84CF909AEB3DE769FD835BD3D9441CECDC9A93EEA835`.
+
+The six Store gates were checked against the public policy endpoints on that date:
+
+| Gate | Result |
+| --- | --- |
+| Creator guidelines | Version 7 reviewed. Portal listing, applicable imagery/badge and final installation/update/error-path testing remain pending. |
+| Blocked dependencies | Passed for the resolved plugin, tests and companion dependency graphs; the current blocked-package list is empty. |
+| Minimum SDK/CLI | Passed: SDK 3.0.0 and CLI 3.1.0-beta.4 meet the published minimums of 3.0.0. |
+| Allowed MacroDeck packages | Passed for the resolved graphs. |
+| Publisher/license/repository | Public repository and MIT license confirmed. Matching the Creator Portal owner is pending account/project setup. |
+| Required conformance | Applicable checks passed for the sole declared platform, win-x64, including MDC0201. |
+
+This is a locally built candidate, not a signed Store installation. No Store submission or approval is claimed. Recheck policies and test the exact portal build before submitting it for review.
