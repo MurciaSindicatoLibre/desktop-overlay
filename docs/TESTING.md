@@ -1,5 +1,7 @@
 # Testing
 
+For the current SDK/CLI 3.1.2 publication retry and the exact local candidate checks, see [Verification, 2026-12-12](VERIFICATION-20261212.md). The historical reports below retain their original environment, versions and artifact hashes.
+
 The prototype was exercised on Windows 11 x64 with Macro Deck 3.0.5 and a 1080 × 1920 portrait touchscreen. The widget was registered through the official local pairing flow, appeared in the normal widget picker, and opened the companion. Web-client sign-in was completed by the account holder.
 
 The developer exercised the widget picker, preview, action launch and countdown mouse interaction. The account holder supplemented these checks with real touch tests: group movement, scaling, countdown start/pause, and dragging File Explorer through an empty area while widgets stayed above it. A direct-rendering implementation replaced a capture-based control after stutter was reproduced. The account holder confirmed smooth movement and functioning input pass-through after the change.

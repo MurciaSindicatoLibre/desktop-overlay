@@ -12,6 +12,6 @@ jobs:
       version: ${{ github.event.release.tag_name }}
       source: src/DesktopOverlay
       build-per-platform: true
-      cli-version: 3.1.0-beta.4
+      cli-version: 3.1.2
       upload-artifact: true
       changelog: ${{ github.event.release.body }}

@@ -2,7 +2,7 @@
 
 Desktop Overlay añade **Panel transparente** al selector habitual de widgets. Una pulsación abre un panel de escritorio con tus widgets actuales; otra pulsación lo cierra.
 
-Es una versión preliminar para Windows 11 x64, Macro Deck 3.0.5 y el cliente web local `http://127.0.0.1:8193/`. Todavía no se ha enviado a revisión ni está disponible en la Store. No sustituye ni modifica la instalación original.
+Es una versión preliminar para Windows 11 x64 y Macro Deck 3, probada con 3.0.5 y 3.1.0, y el cliente web local `http://127.0.0.1:8193/`. Todavía no se ha enviado a revisión ni está disponible en la Store. No sustituye ni modifica la instalación original.
 
 ## Controles
 

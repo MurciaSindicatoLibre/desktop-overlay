@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "include": ["Notices"],
   "targets": {
     "win-x64": {
       "executable": "dotnet",

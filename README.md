@@ -24,7 +24,7 @@ The Store link becomes available after the first version is approved and publish
 
 ## Requirements and limits
 
-- Windows 11 x64, Macro Deck 3.0.5 and Microsoft Edge WebView2 Runtime.
+- Windows 11 x64, Macro Deck 3 (tested with 3.0.5 and 3.1.0) and Microsoft Edge WebView2 Runtime.
 - Macro Deck's web client must be available at **http://127.0.0.1:8193/**. This preview does not support a different host or port.
 - The overlay opens on the Windows computer running the plugin. Pressing its widget from another device does not create a transparent window on that device.
 - The plugin prefers a 1080 × 1920 portrait monitor, then any portrait monitor, then the first available monitor. There is no monitor picker yet.
@@ -32,7 +32,7 @@ The Store link becomes available after the first version is approved and publish
 - Empty-area pass-through is temporarily suspended during a panel drag and while the web client shows a dialog. It is restored afterwards.
 - No automatic startup, shortcut replacement or modification of the original Macro Deck installation.
 - No guarantee of appearing over the Windows secure desktop, exclusive fullscreen apps or every elevated window.
-- The presentation adaptation depends on the web client's structure in Macro Deck 3.0.5. Later versions require compatibility testing.
+- The presentation adaptation depends on the web client's structure. It has been exercised with Macro Deck 3.0.5 and 3.1.0; later versions require compatibility testing.
 
 ## Using the widget
 
@@ -51,9 +51,10 @@ The headless plugin uses the .NET 10 runtime provided by Macro Deck. Its compani
 
 ## Building and testing
 
-Use Windows with .NET SDK 10.0.404 and the official `MacroDeck.Plugin.Cli` 3.1.0-beta.4. Dependencies are restored only from nuget.org. The Macro Deck SDK is pinned to 3.0.0.
+Use Windows with .NET SDK 10.0.404 and the official `MacroDeck.Plugin.Cli` 3.1.2. Dependencies are restored only from nuget.org. The Macro Deck SDK packages and the repository-local CLI are pinned to 3.1.2.
 
 ```powershell
+dotnet tool restore --configfile NuGet.config
 dotnet restore DesktopOverlay.slnx --configfile NuGet.config
 dotnet build DesktopOverlay.slnx --no-restore
 dotnet test DesktopOverlay.slnx --no-restore
@@ -62,6 +63,8 @@ macrodeck-plugin build --source src/DesktopOverlay --output artifacts
 macrodeck-plugin validate --artifact artifacts/io.github.murciasindicatolibre.desktop-overlay-0.1.0-beta.2.macroDeckPlugin --level publication
 macrodeck-plugin test --artifact artifacts/io.github.murciasindicatolibre.desktop-overlay-0.1.0-beta.2.macroDeckPlugin
 ```
+
+The official publishing workflow's single-platform handoff failure was fixed on 2026-12-12 in [GitHub-Actions PR 10](https://github.com/Macro-Deck-App/GitHub-Actions/pull/10) and released through `@v1`. This repository keeps native Windows builds, repository tests and stub-host conformance enabled. A successful upload is still separate from Creator Portal review and Store approval.
 
 The plugin project builds `src/DesktopOverlay.Window` from source and packages it under `runtimes/win-x64/Companion`. Do not commit compiled binaries or a WebView2 profile. The Store release workflow uses a Windows runner because this companion cannot be built and tested as a generic Linux plugin.
 

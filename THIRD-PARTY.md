@@ -5,7 +5,7 @@ All compiled dependencies are restored from public NuGet packages. The companion
 | Component | Version | License / source |
 | --- | --- | --- |
 | Macro Deck plugin template | Generated 2026-11-28 | MIT. Original notice retained in `src/DesktopOverlay/Notices/MacroDeck-template-MIT.txt`. |
-| MacroDeck.Localization, Plugin.Hosting, Plugin.Protocol, Plugin.Serilog, Sdk, Ui, Ui.Model | 3.0.0 | Apache-2.0. https://github.com/Macro-Deck-App/Macro-Deck |
+| MacroDeck.Localization, Plugin.Hosting, Plugin.Protocol, Plugin.Serilog, Sdk, Ui, Ui.Model | 3.1.2 | Apache-2.0. https://github.com/Macro-Deck-App/Macro-Deck |
 | Serilog | 4.4.0 | Apache-2.0. https://github.com/serilog/serilog |
 | Serilog.Extensions.Hosting, Serilog.Extensions.Logging | 10.0.0 | Apache-2.0. https://github.com/serilog/serilog-extensions-hosting and https://github.com/serilog/serilog-extensions-logging |
 | Microsoft.Web.WebView2 | 1.0.4022.49 | Microsoft BSD-style license and notice included in `Notices`. https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.4022.49 |
