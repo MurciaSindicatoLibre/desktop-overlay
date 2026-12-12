@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- The default-language file. Every translation is checked against it and the fallback chain ends
        here, so it is required even for a plugin that ships one language. Add a language by adding
@@ -40,4 +40,28 @@
   <data name="MoveLabel">
     <value>Move all widgets</value>
   </data>
+  <data name="Layouts"><value>Layouts and placement</value></data>
+  <data name="LockPlacement"><value>Lock placement</value></data>
+  <data name="LockHint"><value>Prevents dragging and resizing. Widgets still work, and you can deliberately load a saved layout.</value></data>
+  <data name="LockedMove"><value>🔒 Locked</value></data>
+  <data name="PlacementLocked"><value>Placement locked</value></data>
+  <data name="PlacementUnlocked"><value>Placement unlocked</value></data>
+  <data name="LayoutName"><value>New layout name</value></data>
+  <data name="SaveLayout"><value>Save current layout</value></data>
+  <data name="NoLayouts"><value>No saved layouts yet.</value></data>
+  <data name="UseLayout"><value>Use</value></data>
+  <data name="UpdateLayout"><value>Update</value></data>
+  <data name="RemoveLayout"><value>Delete</value></data>
+  <data name="ConfirmUpdate"><value>Confirm update</value></data>
+  <data name="ConfirmRemove"><value>Confirm delete</value></data>
+  <data name="Cancel"><value>Cancel</value></data>
+  <data name="ConfirmLayoutChange"><value>Press again to confirm</value></data>
+  <data name="LayoutSaved"><value>Layout saved</value></data>
+  <data name="LayoutUpdated"><value>Layout updated</value></data>
+  <data name="LayoutRemoved"><value>Layout deleted</value></data>
+  <data name="LayoutNameError"><value>Enter a name with 1 to 40 characters.</value></data>
+  <data name="LayoutDuplicate"><value>That name already exists. Use Update on its saved layout.</value></data>
+  <data name="LayoutLimit"><value>You can save up to 20 layouts. Delete one before adding another.</value></data>
+  <data name="LayoutStorageError"><value>Could not save the change in this profile. Try again.</value></data>
+  <data name="LayoutMissing"><value>This layout is no longer available.</value></data>
 </root>

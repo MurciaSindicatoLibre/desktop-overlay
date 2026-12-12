@@ -31,6 +31,38 @@ if (window.top === window && window.location.origin === 'http://127.0.0.1:8193')
     .md-proto-move { top: 8px; left: calc(50% - 70px); width: 140px; cursor: move; }
     .md-proto-close { top: 8px; right: 8px; }
     .md-proto-resize { bottom: 8px; right: 8px; cursor: nwse-resize; }
+    .md-proto-locked .md-proto-move { cursor: default; }
+    .md-proto-locked .md-proto-resize { display: none !important; }
+    .md-layouts-backdrop {
+      position: fixed; inset: 0; z-index: 2147483647; display: grid; place-items: center;
+      padding: 12px; box-sizing: border-box; background: rgba(0,0,0,.22);
+    }
+    .md-layouts-backdrop[hidden] { display: none; }
+    .md-layouts-dialog {
+      width: min(420px, 100%); max-height: calc(100dvh - 24px); overflow-y: auto;
+      box-sizing: border-box; padding: 18px; border-radius: 14px;
+      color: #f5f7fa; background: #18232f; box-shadow: 0 8px 32px #0008;
+      font: 16px/1.4 system-ui,sans-serif; touch-action: pan-y; color-scheme: dark;
+    }
+    .md-layouts-dialog header, .md-layouts-actions { display: flex; gap: 8px; align-items: center; }
+    .md-layouts-dialog header { justify-content: space-between; }
+    .md-layouts-dialog h2 { margin: 0; font-size: 21px; }
+    .md-layouts-dialog h3 { margin: 0 0 8px; font-size: 17px; overflow-wrap: anywhere; }
+    .md-layouts-dialog button, .md-layouts-dialog input {
+      box-sizing: border-box; min-height: 44px; font: inherit; border-radius: 8px;
+      border: 1px solid #718096; color: inherit; background: #293b50;
+    }
+    .md-layouts-dialog button { padding: 8px 12px; cursor: pointer; touch-action: manipulation; }
+    .md-layouts-dialog header button { min-width: 44px; font-size: 24px; }
+    .md-layouts-dialog :focus-visible { outline: 3px solid #73c6ff; outline-offset: 2px; }
+    .md-layouts-lock { display: flex; align-items: center; gap: 12px; min-height: 52px; margin-top: 12px; }
+    .md-layouts-lock input { width: 24px; min-height: 24px; height: 24px; }
+    .md-layouts-hint { margin: 4px 0 16px; color: #c0ccd9; font-size: 14px; }
+    .md-layouts-entry { margin: 12px 0; padding: 12px; border: 1px solid #52657a; border-radius: 10px; }
+    .md-layouts-actions { flex-wrap: wrap; }
+    .md-layouts-form { display: grid; gap: 8px; margin-top: 18px; }
+    .md-layouts-form input { width: 100%; padding: 8px 10px; background: #101b27; }
+    .md-layouts-status { min-height: 22px; margin: 12px 0 0; font-size: 14px; overflow-wrap: anywhere; }
     .wc-client-settings-trigger {
       top: var(--md-settings-top, 60px) !important;
       left: var(--md-settings-left, auto) !important; right: 8px !important;
@@ -52,6 +84,11 @@ if (window.top === window && window.location.origin === 'http://127.0.0.1:8193')
     const win = tauri.window.getCurrentWindow();
     const labels = window.DesktopOverlayLabels;
     const geometry = globalThis.MDPanelGeometry;
+    const layouts = globalThis.MDPanelLayouts;
+    const layoutStore = layouts.createStore({
+      getItem: key => localStorage.getItem(key), setItem: (key, value) => localStorage.setItem(key, value),
+    });
+    let locked = layoutStore.snapshot().locked;
     const storageKey = 'macrodeck-transparent-prototype-placement-v2';
     const position = { x: 0, y: 0, scale: 1 };
     let saved = null;
@@ -86,6 +123,17 @@ if (window.top === window && window.location.origin === 'http://127.0.0.1:8193')
     const move = control(labels.moveLabel, 'md-proto-move', labels.move);
     const close = control(labels.close, 'md-proto-close', '×');
     const resize = control(labels.resize, 'md-proto-resize', '◢');
+    const layoutButton = control(labels.layouts, 'md-proto-layouts', '▦');
+    layoutButton.title = labels.layouts;
+    let layoutMenu = null;
+    const updateLock = () => {
+      locked = layoutStore.snapshot().locked;
+      root.classList.toggle('md-proto-locked', locked);
+      move.disabled = locked; resize.disabled = locked;
+      move.textContent = locked ? labels.lockedMove : labels.move;
+      move.title = locked ? labels.placementLocked : labels.moveLabel;
+      scheduleRegions();
+    };
     const controlSelector = '.md-proto-control, .wc-client-settings-trigger';
     const surfaceSelector = `${controlSelector}, .deck-grid-tile`;
     let controlsShown = false, hovering = false, hideTimer = 0, touchUntil = 0;
@@ -98,7 +146,7 @@ if (window.top === window && window.location.origin === 'http://127.0.0.1:8193')
     const scheduleHide = (delay = 450) => {
       clearTimeout(hideTimer);
       hideTimer = setTimeout(() => {
-        if (gesture || hovering || document.activeElement?.matches(
+        if (gesture || layoutMenu?.isOpen || hovering || document.activeElement?.matches(
           '.md-proto-control:focus-visible, .wc-client-settings-trigger:focus-visible',
         )) return;
         const remaining = touchUntil - Date.now();
@@ -175,7 +223,7 @@ if (window.top === window && window.location.origin === 'http://127.0.0.1:8193')
     };
     const envelope = tiles => ({
       left: tiles.left, top: tiles.top - 52,
-      width: Math.max(tiles.width, 244), height: tiles.height + 104,
+      width: Math.max(tiles.width, 296), height: tiles.height + 104,
     });
     const placeControl = (element, left, top) => {
       setStyle(element, 'left', '0px'); setStyle(element, 'top', '0px');
@@ -183,8 +231,9 @@ if (window.top === window && window.location.origin === 'http://127.0.0.1:8193')
       setStyle(element, 'right', 'auto'); setStyle(element, 'bottom', 'auto');
     };
     const layoutControls = () => {
-      placeControl(move, group.left, group.top); placeControl(close, group.left + 200, group.top);
-      setStyle(root, '--md-settings-left', `${Math.round(group.left + 148)}px`);
+      placeControl(move, group.left, group.top); placeControl(layoutButton, group.left + 148, group.top);
+      placeControl(close, group.left + 252, group.top);
+      setStyle(root, '--md-settings-left', `${Math.round(group.left + 200)}px`);
       setStyle(root, '--md-settings-top', `${Math.round(group.top)}px`);
       placeControl(resize, group.left + group.width - 44, group.top + group.height - 44);
     };
@@ -199,7 +248,8 @@ if (window.top === window && window.location.origin === 'http://127.0.0.1:8193')
       }
       if (saved) {
         const box = envelope(tiles);
-        position.x += saved.left - box.left; position.y += saved.top - box.top; saved = null;
+        const target = Number.isFinite(saved.x) ? layouts.resolve(saved, box, innerWidth, innerHeight) : saved;
+        position.x += target.left - box.left; position.y += target.top - box.top; saved = null;
         applyTransform(); rects = tileRects(grid); tiles = geometry.union(rects);
       }
       const correction = geometry.constrain(envelope(tiles), innerWidth, innerHeight);
@@ -217,7 +267,7 @@ if (window.top === window && window.location.origin === 'http://127.0.0.1:8193')
       group = {
         left: start.grid.left + position.x - start.x + start.tileOffsetX * ratio,
         top: start.grid.top + position.y - start.y + start.tileOffsetY * ratio - 52,
-        width: Math.max(start.tileWidth * ratio, 244), height: start.height * ratio + 104,
+        width: Math.max(start.tileWidth * ratio, 296), height: start.height * ratio + 104,
       };
       const correction = geometry.constrain(group, innerWidth, innerHeight);
       position.x += correction.x; position.y += correction.y;
@@ -269,7 +319,7 @@ if (window.top === window && window.location.origin === 'http://127.0.0.1:8193')
     };
     const bindGesture = (button, mode) => {
       button.addEventListener('pointerdown', event => {
-        if (event.button !== 0 || gesture || !group) return;
+        if (event.button !== 0 || locked || layoutMenu?.isOpen || gesture || !group) return;
         event.preventDefault(); event.stopPropagation(); button.setPointerCapture(event.pointerId);
         gesture = {
           id: event.pointerId, mode, startX: event.clientX, startY: event.clientY,
@@ -279,7 +329,7 @@ if (window.top === window && window.location.origin === 'http://127.0.0.1:8193')
         const grid = document.querySelector('.wc-deck .deck-grid');
         const gridRect = grid.getBoundingClientRect();
         Object.assign(gesture, {
-          grid: { left: gridRect.left, top: gridRect.top }, tileWidth: group.width,
+          grid: { left: gridRect.left, top: gridRect.top }, tileWidth: geometry.union(tileRects(grid))?.width || group.width,
           tileOffsetX: group.left - gridRect.left, tileOffsetY: group.top + 52 - gridRect.top,
         });
         scheduleRegions();
@@ -311,6 +361,29 @@ if (window.top === window && window.location.origin === 'http://127.0.0.1:8193')
       button.addEventListener('lostpointercapture', finish);
     };
     bindGesture(move, 'move'); bindGesture(resize, 'resize');
+    layoutMenu = globalThis.MDPanelLayoutMenu({
+      labels, store: layoutStore, opener: layoutButton,
+      capture: () => {
+        const grid = document.querySelector('.wc-deck .deck-grid');
+        if (grid && visible(grid)) layout(grid);
+        if (!group) throw new Error('No widget block is available.');
+        return layouts.capture(group, innerWidth, innerHeight, position.scale);
+      },
+      apply: placement => {
+        const grid = document.querySelector('.wc-deck .deck-grid');
+        if (!grid || !visible(grid)) throw new Error('No widget block is available.');
+        position.scale = placement.scale; saved = placement;
+        layout(grid); persist(); scheduleRegions();
+      },
+      onLockChanged: updateLock,
+      onVisibilityChanged: shown => {
+        if (shown) { clearTimeout(hideTimer); setControlsShown(true); }
+        else scheduleHide();
+        scheduleRegions();
+      },
+    });
+    layoutButton.addEventListener('click', () => layoutMenu.open());
+    updateLock();
     new MutationObserver(records => {
       if (!gesture && records.some(record => !closest(record.target, '.md-proto-control'))) scheduleRegions();
     }).observe(document.body, {
