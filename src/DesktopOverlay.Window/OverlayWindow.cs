@@ -4,9 +4,9 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Resources;
 using System.Globalization;
-using System.Net;
 using System.Text.Json;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Interop;
 using System.Windows.Media;
 using Microsoft.Web.WebView2.Core;
@@ -18,6 +18,8 @@ internal sealed class OverlayWindow : System.Windows.Window, IDisposable
 {
 	private const string Client = "http://127.0.0.1:8193/";
 	private readonly WebView2 _browser = new() { DefaultBackgroundColor = System.Drawing.Color.Transparent };
+	private readonly Grid _surface = new();
+	private readonly Border _connectionPanel;
 	private readonly string _profile;
 	private bool _showingError;
 	private static readonly ResourceManager Labels = new("DesktopOverlay.Window.Localization.Labels", typeof(OverlayWindow).Assembly);
@@ -32,7 +34,11 @@ internal sealed class OverlayWindow : System.Windows.Window, IDisposable
 		Background = Brushes.Transparent;
 		Topmost = true;
 		Width = 500; Height = 900;
-		Content = _browser;
+		_connectionPanel = CreateConnectionPanel();
+		_surface.Children.Add(_browser);
+		_surface.Children.Add(_connectionPanel);
+		_surface.SizeChanged += (_, _) => UpdateConnectionRegion();
+		Content = _surface;
 		SourceInitialized += (_, _) => { EnableDirectSurface(); PlaceOnMonitor(); };
 		Loaded += InitializeBrowser;
 		Closed += (_, _) => Dispose();
@@ -50,13 +56,17 @@ internal sealed class OverlayWindow : System.Windows.Window, IDisposable
 			core.Settings.IsStatusBarEnabled = false;
 			core.NavigationStarting += (_, navigation) =>
 			{
-				if (!IsLocalClient(navigation.Uri) && !(_showingError && navigation.Uri == "about:blank")) navigation.Cancel = true;
+				if (!IsLocalClient(navigation.Uri)) navigation.Cancel = true;
 			};
 			core.NewWindowRequested += (_, request) => request.Handled = true;
 			core.PermissionRequested += (_, request) => request.State = CoreWebView2PermissionState.Deny;
 			core.DownloadStarting += (_, download) => download.Cancel = true;
 			core.WebMessageReceived += OnWebMessage;
-			core.NavigationCompleted += (_, navigation) => { if (!navigation.IsSuccess && !_showingError) ShowConnectionError(); };
+			core.NavigationCompleted += (_, navigation) =>
+			{
+				if (!navigation.IsSuccess && navigation.WebErrorStatus != CoreWebView2WebErrorStatus.OperationCanceled)
+					ShowConnectionError();
+			};
 			core.ProcessFailed += (_, _) => ShowConnectionError();
 			var directory = Path.Combine(AppContext.BaseDirectory, "Scripts");
 			var labels = JsonSerializer.Serialize(new
@@ -89,27 +99,63 @@ internal sealed class OverlayWindow : System.Windows.Window, IDisposable
 			Close();
 		}
 	}
+	private Border CreateConnectionPanel()
+	{
+		var text = new TextBlock { Text = Label("ConnectionError"), TextWrapping = TextWrapping.Wrap, Foreground = Brushes.White };
+		var buttons = new WrapPanel { Margin = new Thickness(0, 12, 0, 0) };
+		var retry = new Button { Content = Label("Retry"), Padding = new Thickness(12, 8, 12, 8), Margin = new Thickness(0, 0, 8, 0) };
+		var close = new Button { Content = Label("Close"), Padding = new Thickness(12, 8, 12, 8) };
+		retry.Click += (_, _) => RetryConnection();
+		close.Click += (_, _) => Close();
+		buttons.Children.Add(retry);
+		buttons.Children.Add(close);
+		var layout = new StackPanel();
+		layout.Children.Add(text);
+		layout.Children.Add(buttons);
+		return new Border
+		{
+			Child = layout, MaxWidth = 420, Margin = new Thickness(16), Padding = new Thickness(24),
+			CornerRadius = new CornerRadius(12), Background = new SolidColorBrush(Color.FromRgb(24, 50, 68)),
+			HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+			Visibility = Visibility.Collapsed,
+		};
+	}
 	private void ShowConnectionError()
 	{
 		_showingError = true;
+		_browser.Visibility = Visibility.Hidden;
+		_connectionPanel.Visibility = Visibility.Visible;
+		_surface.UpdateLayout();
+		UpdateConnectionRegion();
+	}
+	private void UpdateConnectionRegion()
+	{
+		if (!_showingError || _connectionPanel.ActualWidth <= 0 || _connectionPanel.ActualHeight <= 0) return;
+		var origin = _surface.PointToScreen(new Point());
+		var start = _connectionPanel.PointToScreen(new Point()) - origin;
+		var end = _connectionPanel.PointToScreen(new Point(_connectionPanel.ActualWidth, _connectionPanel.ActualHeight)) - origin;
+		var region = Native.CreateRectRgn((int)Math.Floor(start.X), (int)Math.Floor(start.Y), (int)Math.Ceiling(end.X), (int)Math.Ceiling(end.Y));
+		if (region != IntPtr.Zero && Native.SetWindowRgn(new WindowInteropHelper(this).Handle, region, true) == 0)
+			Native.DeleteObject(region);
+	}
+	private void RetryConnection()
+	{
 		if (Native.SetWindowRgn(new WindowInteropHelper(this).Handle, IntPtr.Zero, true) == 0)
-			System.Diagnostics.Debug.WriteLine("Could not restore the input region for the connection message.");
-		var html = $$$"""
-			<!doctype html><html><meta charset="utf-8"><style>
-			html,body{margin:0;background:transparent;color:white;font:16px system-ui}
-			body{height:100vh;display:grid;place-items:center}main{box-sizing:border-box;width:min(420px,calc(100vw - 32px));padding:24px;background:#183244;border-radius:12px}
-			button{padding:12px;margin:8px 8px 0 0;font:inherit}
-			</style><main><p>{{{WebUtility.HtmlEncode(Label("ConnectionError"))}}}</p>
-			<button onclick="chrome.webview.postMessage({command:'retry'})">{{{WebUtility.HtmlEncode(Label("Retry"))}}}</button>
-			<button onclick="chrome.webview.postMessage({command:'close'})">{{{WebUtility.HtmlEncode(Label("Close"))}}}</button></main>
-			<script>const r=document.querySelector('main').getBoundingClientRect();chrome.webview.postMessage({command:'set_input_regions',payload:{regions:[[r.left,r.top,r.right,r.bottom]],viewport:[innerWidth,innerHeight]}})</script>
-			</html>
-			""";
-		try { _browser.CoreWebView2.NavigateToString(html); }
+		{
+			System.Diagnostics.Debug.WriteLine("Could not restore the input region for retry.");
+			return;
+		}
+		try
+		{
+			_showingError = false;
+			_connectionPanel.Visibility = Visibility.Collapsed;
+			_browser.Visibility = Visibility.Visible;
+			_browser.CoreWebView2.Navigate(Client);
+		}
 		catch (Exception error) when (error is InvalidOperationException or COMException)
 		{
 			System.Diagnostics.Debug.WriteLine(error);
-			Close();
+			ShowConnectionError();
 		}
 	}
 	private void EnableDirectSurface()
@@ -125,20 +171,12 @@ internal sealed class OverlayWindow : System.Windows.Window, IDisposable
 		&& uri.Scheme == "http" && uri.Host == "127.0.0.1" && uri.Port == 8193;
 	private void OnWebMessage(object? sender, CoreWebView2WebMessageReceivedEventArgs args)
 	{
-		if (!IsLocalClient(args.Source) && !(_showingError && args.Source == "about:blank")) return;
+		if (_showingError || !IsLocalClient(args.Source)) return;
 		try
 		{
 			using var document = JsonDocument.Parse(args.WebMessageAsJson);
 			var root = document.RootElement;
 			if (root.GetProperty("command").GetString() == "close") { Close(); return; }
-			if (_showingError && root.GetProperty("command").GetString() == "retry")
-			{
-				_showingError = false;
-				if (Native.SetWindowRgn(new WindowInteropHelper(this).Handle, IntPtr.Zero, true) == 0)
-					System.Diagnostics.Debug.WriteLine("Could not restore the input region for retry.");
-				_browser.CoreWebView2.Navigate(Client);
-				return;
-			}
 			if (root.GetProperty("command").GetString() != "set_input_regions") return;
 			ApplyRegions(root.GetProperty("payload"));
 		}
