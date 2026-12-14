@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Diagnostics;
+using System.Runtime.InteropServices;
 using DesktopOverlay;
 using MacroDeck.Sdk.Ui;
 using MacroDeck.Sdk.Widgets;
@@ -99,22 +100,20 @@ public sealed class OverlayTests
 	{
 		var previousData = Environment.GetEnvironmentVariable("MACRO_DECK_PLUGIN_DATA_DIRECTORY");
 		var data = Path.Combine(TestContext.CurrentContext.WorkDirectory, "native-test-data");
-		var existing = Process.GetProcessesByName("DesktopOverlay.Window").Select(p => { using (p) return p.Id; }).ToHashSet();
 		Environment.SetEnvironmentVariable("MACRO_DECK_PLUGIN_DATA_DIRECTORY", data);
 		try
 		{
 			await using var controller = new OverlayController();
 			await controller.ExecuteAsync("show", CancellationToken.None);
+			var childId = controller.ChildProcessId;
+			Assert.That(childId, Is.Not.Null);
+			using var child = Process.GetProcessById(childId!.Value);
 			await controller.ExecuteAsync("show", CancellationToken.None);
-			var launched = Process.GetProcessesByName("DesktopOverlay.Window").Where(p => !existing.Contains(p.Id)).ToArray();
-			try
-			{
-				Assert.That(launched, Has.Length.EqualTo(1));
-				Assert.That(launched[0].HasExited, Is.False);
-				await controller.StopAsync(CancellationToken.None);
-				Assert.That(launched[0].HasExited, Is.True);
-			}
-			finally { foreach (var process in launched) process.Dispose(); }
+			Assert.That(controller.ChildProcessId, Is.EqualTo(childId));
+			var runtimeDotnet = Path.GetFullPath(Path.Combine(RuntimeEnvironment.GetRuntimeDirectory(), "..", "..", "..", "dotnet.exe"));
+			Assert.That(child.MainModule!.FileName, Is.EqualTo(runtimeDotnet).IgnoreCase);
+			await controller.StopAsync(CancellationToken.None);
+			Assert.That(child.HasExited, Is.True);
 		}
 		finally { Environment.SetEnvironmentVariable("MACRO_DECK_PLUGIN_DATA_DIRECTORY", previousData); }
 	}

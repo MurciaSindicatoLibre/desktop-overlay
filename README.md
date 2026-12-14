@@ -47,7 +47,7 @@ Once a reviewed Store build is available:
 
 Layouts and the lock setting are private to this web-client profile and survive closing the panel. They save the group placement and scale, not copies of widgets, accounts or deck contents. Relative edge positions adapt to the available monitor area; the block is reduced if necessary to keep it on screen.
 
-The headless plugin uses the .NET 10 runtime provided by Macro Deck. Its companion includes the Windows Desktop runtime restored from public NuGet packages. End users do not need the .NET SDK. WebView2 Runtime is required separately and is not silently installed.
+The plugin and its separate window process both use the same .NET 10 host selected by Macro Deck. The window uses Win32 and the WebView2 Core controller. End users do not need the .NET SDK. WebView2 Runtime is required separately and is not silently installed.
 
 ## Building and testing
 
@@ -66,7 +66,7 @@ macrodeck-plugin test --artifact artifacts/io.github.murciasindicatolibre.deskto
 
 The official publishing workflow's single-platform handoff failure was fixed on 2026-12-12 in [GitHub-Actions PR 10](https://github.com/Macro-Deck-App/GitHub-Actions/pull/10) and released through `@v1`. This repository keeps native Windows builds, repository tests and stub-host conformance enabled. A successful upload is still separate from Creator Portal review and Store approval.
 
-The plugin project builds `src/DesktopOverlay.Window` from source and packages it under `runtimes/win-x64/Companion`. Do not commit compiled binaries or a WebView2 profile. The Store release workflow uses a Windows runner because this companion cannot be built and tested as a generic Linux plugin.
+The window source lives under `src/DesktopOverlay/Window` and is compiled into the plugin assembly. The plugin starts a separate process by passing its assembly and the window mode to the same `dotnet` executable. WebView2 is declared in the plugin project so the Store inventories it with the other NuGet dependencies. Do not commit compiled binaries or a WebView2 profile. The Store workflow uses a Windows runner to exercise the native window.
 
 For a development session, use the **Macro Deck - Real Host** launch profile from `src/DesktopOverlay`, with Macro Deck already running. The first pairing must be approved locally. Supply `MACRO_DECK_PLUGIN_DATA_DIRECTORY` as a private absolute data directory when running outside the installed plugin supervisor. The development pairing state is ignored by Git.
 

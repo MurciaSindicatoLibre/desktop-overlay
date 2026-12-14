@@ -8,6 +8,7 @@
         <AssemblyName>DesktopOverlay</AssemblyName>
         <RootNamespace>DesktopOverlay</RootNamespace>
         <IsPackable>false</IsPackable>
+        <UseAppHost>false</UseAppHost>
         <UserSecretsId>DesktopOverlay-PluginDevelopment</UserSecretsId>
     </PropertyGroup>
 
@@ -29,8 +30,7 @@
         <PackageReference Include="MacroDeck.Plugin.Hosting" />
         <PackageReference Include="MacroDeck.Plugin.Serilog" />
         <PackageReference Include="MacroDeck.Sdk" />
-        <!-- The Store inventories this project; companion assets are published separately. -->
-        <PackageReference Include="Microsoft.Web.WebView2" ExcludeAssets="all" />
+        <PackageReference Include="Microsoft.Web.WebView2" PrivateAssets="build;buildTransitive" />
     </ItemGroup>
 
     <!-- The SDK reads the manifest from the content root at startup and resolves the icon path against
@@ -39,18 +39,8 @@
         <Content Include="manifest.json" CopyToOutputDirectory="PreserveNewest" />
         <Content Include="Assets\icon.svg" CopyToOutputDirectory="PreserveNewest" />
         <Content Include="Notices\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+        <Content Include="..\DesktopOverlay.Window\Scripts\*.js" Link="Window\Scripts\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+        <InternalsVisibleTo Include="DesktopOverlay.Tests" />
     </ItemGroup>
 
-    <Target Name="PrepareOverlayCompanion" BeforeTargets="BeforeBuild;ComputeFilesToPublish">
-        <PropertyGroup>
-            <CompanionPublishDir>$(MSBuildProjectDirectory)\obj\companion\</CompanionPublishDir>
-        </PropertyGroup>
-        <!-- A separate CLI invocation reevaluates NuGet imports after the first restore. -->
-        <Exec Command="dotnet publish &quot;$(MSBuildProjectDirectory)\..\DesktopOverlay.Window\DesktopOverlay.Window.csproj&quot; -c &quot;$(Configuration)&quot; -r win-x64 --self-contained true -p:UseAppHost=true -o &quot;$(CompanionPublishDir).&quot;" />
-        <ItemGroup>
-            <_CompanionFile Include="$(CompanionPublishDir)**\*" />
-            <Content Include="@(_CompanionFile)" Link="Companion\%(_CompanionFile.RecursiveDir)%(_CompanionFile.Filename)%(_CompanionFile.Extension)"
-                     CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-        </ItemGroup>
-    </Target>
 </Project>

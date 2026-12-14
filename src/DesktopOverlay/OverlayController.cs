@@ -1,11 +1,14 @@
 using System.Diagnostics;
+using System.Runtime.InteropServices;
 
 namespace DesktopOverlay;
 
 public sealed class OverlayController : IAsyncDisposable
 {
+	internal const string WindowCommand = "--overlay-window";
 	private readonly SemaphoreSlim _gate = new(1, 1);
 	private Process? _child;
+	internal int? ChildProcessId => _child is { HasExited: false } child ? child.Id : null;
 	public async Task ExecuteAsync(string operation, CancellationToken cancellationToken)
 	{
 		await _gate.WaitAsync(cancellationToken);
@@ -23,16 +26,18 @@ public sealed class OverlayController : IAsyncDisposable
 			_child = null;
 			var data = Environment.GetEnvironmentVariable("MACRO_DECK_PLUGIN_DATA_DIRECTORY");
 			if (string.IsNullOrWhiteSpace(data)) throw new InvalidOperationException("The plugin host did not provide a data directory.");
-			var companion = Path.Combine(AppContext.BaseDirectory, "Companion", "DesktopOverlay.Window.exe");
-			if (!File.Exists(companion)) throw new FileNotFoundException("The overlay companion is missing.", companion);
+			var dotnet = FindDotnetHost();
+			var entrypoint = typeof(OverlayController).Assembly.Location;
 			var profile = Path.Combine(data, "overlay", "webview-profile");
 			Directory.CreateDirectory(profile);
-			var start = new ProcessStartInfo(companion)
+			var start = new ProcessStartInfo(dotnet)
 			{
 				UseShellExecute = false, CreateNoWindow = true, RedirectStandardInput = true, RedirectStandardOutput = true,
-				WorkingDirectory = Path.GetDirectoryName(companion)!
+				WorkingDirectory = Path.GetDirectoryName(entrypoint)!
 			};
-			start.ArgumentList.Add("--profile");
+			// Store releases run this same assembly on the dotnet host selected by Macro Deck.
+			start.ArgumentList.Add(entrypoint);
+			start.ArgumentList.Add(WindowCommand);
 			start.ArgumentList.Add(profile);
 			foreach (var key in start.Environment.Keys.Where(key => key.StartsWith("MACRO_DECK_PLUGIN_", StringComparison.OrdinalIgnoreCase)).ToArray())
 				start.Environment.Remove(key);
@@ -57,6 +62,16 @@ public sealed class OverlayController : IAsyncDisposable
 		}
 		finally { _gate.Release(); }
 	}
+	private static string FindDotnetHost()
+	{
+		var process = Environment.ProcessPath;
+		if (string.Equals(Path.GetFileName(process), "dotnet.exe", StringComparison.OrdinalIgnoreCase)) return process!;
+
+		// Also support a framework-dependent app host, such as the SDK's test runner.
+		var localHost = Path.GetFullPath(Path.Combine(RuntimeEnvironment.GetRuntimeDirectory(), "..", "..", "..", "dotnet.exe"));
+		return File.Exists(localHost) ? localHost : throw new FileNotFoundException("The current .NET installation does not provide dotnet.exe.", localHost);
+	}
+
 	public async Task StopAsync(CancellationToken cancellationToken)
 	{
 		await _gate.WaitAsync(cancellationToken);

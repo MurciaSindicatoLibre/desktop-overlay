@@ -1,0 +1,9 @@
+<Project>
+    <!-- The NuGet targets add both desktop wrappers by default. Keep only Core in the plugin and its tests. -->
+    <Target Name="UseOnlyWebView2Core" BeforeTargets="ResolveAssemblyReferences">
+        <ItemGroup>
+            <_WebView2Wrappers Include="@(Reference)" Condition="'%(Reference.Filename)' == 'Microsoft.Web.WebView2.Wpf' Or '%(Reference.Filename)' == 'Microsoft.Web.WebView2.WinForms'" />
+            <Reference Remove="@(_WebView2Wrappers)" />
+        </ItemGroup>
+    </Target>
+</Project>

@@ -8,6 +8,8 @@ The developer exercised the widget picker, preview, action launch and countdown 
 
 The automated suite covers registration and default-action wiring, a side-effect-free picker preview, declining another provider's widget, cancellation and idempotent close, English/Spanish resources, and starting one real companion process followed by shutdown.
 
+The Win32 touch regression test loads a fixture in the actual WebView2 controller. It sends Chromium touch input to reveal controls, activate a widget, drag the panel and resize it. It also checks that the Windows window region covers a widget and leaves a gap after gesture release. This test uses a fixture profile and does not exercise a physical touchscreen.
+
 Before a Store release, run publication validation and conformance on the final artifact and install that exact build for manual checks. Do not claim a signed Store installation test for a self-registering development session.
 
 ## Manual release checks

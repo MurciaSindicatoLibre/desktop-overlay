@@ -1,6 +1,6 @@
 # Project guidance
 
-Desktop Overlay is a Windows x64 Macro Deck 3 plugin. The headless project under `src/DesktopOverlay` registers one widget type and Show, Close and Toggle actions. `src/DesktopOverlay.Window` is its owned WebView2 companion, built from source by the plugin project. The native background uses WS_EX_NOREDIRECTIONBITMAP and direct WebView2 rendering. Do not switch to WebView2CompositionControl without repeating touch performance tests.
+Desktop Overlay is a Windows x64 Macro Deck 3 plugin. The project under `src/DesktopOverlay` registers one widget type and Show, Close and Toggle actions. The owned Win32 WebView2 window lives under `src/DesktopOverlay/Window` and runs in a separate process using the same assembly and dotnet host. The native background uses WS_EX_NOREDIRECTIONBITMAP and direct WebView2 rendering. Do not switch to composition hosting without repeating touch performance tests.
 
 ## Identity and data
 
