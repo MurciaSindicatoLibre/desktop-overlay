@@ -1,0 +1,9 @@
+[
+  {"label":"CPU", "icon":"⚙", "variable":"cpu_total_load", "unit":"%"},
+  {"label":"RAM", "icon":"▤", "variable":"memory_load", "unit":"%"},
+  {"label":"CPU", "icon":"🌡︎", "variable":"cpu_package_temperature", "unit":"°C", "warm":75, "hot":90},
+  {"label":"GPU", "icon":"🖥︎", "variable":"gpu_core_temperature", "unit":"°C", "warm":70, "hot":85},
+  {"label":"SSD 1", "icon":"▰", "variable":"first_ssd_temperature", "unit":"°C", "warm":55, "hot":65},
+  {"label":"SSD 2", "icon":"▰", "variable":"second_ssd_temperature", "unit":"°C", "warm":55, "hot":65}
+]
+
