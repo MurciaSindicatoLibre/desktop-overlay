@@ -1,0 +1,23 @@
+[
+  {
+    "name": "hw_panel_temperature_3",
+    "type": "Color",
+    "template": "{% if vars.cpu_package_temperature.state.is_not_available %}#d1d5db{% elsif vars.cpu_package_temperature >= 90 %}#fca5a5{% elsif vars.cpu_package_temperature >= 75 %}#fcd34d{% else %}#86efac{% endif %}"
+  },
+  {
+    "name": "hw_panel_temperature_4",
+    "type": "Color",
+    "template": "{% if vars.gpu_core_temperature.state.is_not_available %}#d1d5db{% elsif vars.gpu_core_temperature >= 85 %}#fca5a5{% elsif vars.gpu_core_temperature >= 70 %}#fcd34d{% else %}#86efac{% endif %}"
+  },
+  {
+    "name": "hw_panel_temperature_5",
+    "type": "Color",
+    "template": "{% if vars.first_ssd_temperature.state.is_not_available %}#d1d5db{% elsif vars.first_ssd_temperature >= 65 %}#fca5a5{% elsif vars.first_ssd_temperature >= 55 %}#fcd34d{% else %}#86efac{% endif %}"
+  },
+  {
+    "name": "hw_panel_temperature_6",
+    "type": "Color",
+    "template": "{% if vars.second_ssd_temperature.state.is_not_available %}#d1d5db{% elsif vars.second_ssd_temperature >= 65 %}#fca5a5{% elsif vars.second_ssd_temperature >= 55 %}#fcd34d{% else %}#86efac{% endif %}"
+  }
+]
+
