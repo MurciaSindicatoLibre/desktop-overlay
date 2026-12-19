@@ -1,0 +1,12 @@
+{
+  "OpenRgbExecutable": "C:\\Tools\\OpenRGB\\OpenRGB.exe",
+  "ClientConfig": "C:\\Tools\\OpenRGB\\client-config",
+  "Port": 6742,
+  "CycleSeconds": 8,
+  "Targets": [
+    { "Name": "Example motherboard", "Effect": "Rainbow" },
+    { "Name": "Example memory", "Location": "COPY_FROM_DEVICES_JSON", "Effect": "Rainbow Wave" },
+    { "Name": "Example graphics card", "Effect": "software-rainbow", "OffMode": "Off" }
+  ]
+}
+
