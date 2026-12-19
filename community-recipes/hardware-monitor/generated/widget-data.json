@@ -1,0 +1,57 @@
+{
+  "label": "⚙ CPU  {% if vars.cpu_total_load.state.is_available %}{{ vars.cpu_total_load | round: 0 }} %{% else %}—{% endif %}",
+  "fontSize": 12,
+  "labelX": 5,
+  "labelY": 28,
+  "labelColor": "#e5e7eb",
+  "stateMode": false,
+  "labelShadow": true,
+  "border": {
+    "style": "off"
+  },
+  "backgroundColor": "#1a1a1a",
+  "extraLabels": [
+    {
+      "id": "hardware-reading-2",
+      "label": "▤ RAM  {% if vars.memory_load.state.is_available %}{{ vars.memory_load | round: 0 }} %{% else %}—{% endif %}",
+      "fontSize": 12,
+      "labelX": 5,
+      "labelY": 50,
+      "labelColor": "#e5e7eb"
+    },
+    {
+      "id": "hardware-reading-3",
+      "label": "🌡︎ CPU  {% if vars.cpu_package_temperature.state.is_available %}{{ vars.cpu_package_temperature | round: 0 }} °C{% else %}—{% endif %}",
+      "fontSize": 12,
+      "labelX": 5,
+      "labelY": 72,
+      "labelColor": "{{ vars.hw_panel_temperature_3 | color }}"
+    },
+    {
+      "id": "hardware-reading-4",
+      "label": "🖥︎ GPU  {% if vars.gpu_core_temperature.state.is_available %}{{ vars.gpu_core_temperature | round: 0 }} °C{% else %}—{% endif %}",
+      "fontSize": 12,
+      "labelX": 95,
+      "labelY": 28,
+      "labelColor": "{{ vars.hw_panel_temperature_4 | color }}"
+    },
+    {
+      "id": "hardware-reading-5",
+      "label": "▰ SSD 1  {% if vars.first_ssd_temperature.state.is_available %}{{ vars.first_ssd_temperature | round: 0 }} °C{% else %}—{% endif %}",
+      "fontSize": 12,
+      "labelX": 95,
+      "labelY": 50,
+      "labelColor": "{{ vars.hw_panel_temperature_5 | color }}"
+    },
+    {
+      "id": "hardware-reading-6",
+      "label": "▰ SSD 2  {% if vars.second_ssd_temperature.state.is_available %}{{ vars.second_ssd_temperature | round: 0 }} °C{% else %}—{% endif %}",
+      "fontSize": 12,
+      "labelX": 95,
+      "labelY": 72,
+      "labelColor": "{{ vars.hw_panel_temperature_6 | color }}"
+    }
+  ],
+  "flows": "[]"
+}
+
