@@ -1,0 +1,9 @@
+{
+  "cpuLoad": "cpu_total_load",
+  "ramLoad": "memory_load",
+  "cpuTemp": "cpu_package_temperature",
+  "gpuTemp": "gpu_core_temperature",
+  "ssd1Temp": "first_ssd_temperature",
+  "ssd2Temp": "second_ssd_temperature"
+}
+
