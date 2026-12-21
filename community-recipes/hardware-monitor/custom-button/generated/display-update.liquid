@@ -1,0 +1,9 @@
+{
+  "cpuLoad": {% if vars.cpu_total_load.state.is_available %}"{{ vars.cpu_total_load | round: 0 }}"{% else %}null{% endif %},
+  "ramLoad": {% if vars.memory_load.state.is_available %}"{{ vars.memory_load | round: 0 }}"{% else %}null{% endif %},
+  "cpuTemp": {% if vars.cpu_package_temperature.state.is_available %}"{{ vars.cpu_package_temperature | round: 0 }}"{% else %}null{% endif %},
+  "gpuTemp": {% if vars.gpu_core_temperature.state.is_available %}"{{ vars.gpu_core_temperature | round: 0 }}"{% else %}null{% endif %},
+  "ssd1Temp": {% if vars.first_ssd_temperature.state.is_available %}"{{ vars.first_ssd_temperature | round: 0 }}"{% else %}null{% endif %},
+  "ssd2Temp": {% if vars.second_ssd_temperature.state.is_available %}"{{ vars.second_ssd_temperature | round: 0 }}"{% else %}null{% endif %}
+}
+
