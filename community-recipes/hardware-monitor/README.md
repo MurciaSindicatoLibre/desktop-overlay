@@ -1,5 +1,7 @@
 # Compact hardware monitor for Macro Deck 3
 
+> **Custom Button alternative:** [The verified Custom Button 0.49.0 template](custom-button/README.md) provides the drawing XML, initial JSON, and a single live-update action as requested by the Libre Hardware Monitor maintainer.
+
 A reusable two-column, six-reading Action Button template using sensors already supplied by [Libre Hardware Monitor Plugin](https://macro-deck.app/store/com.itaimarom.libre-hardware-monitor). It uses a dark background, separate labels with icons, and independent temperature colors. It does not run extra hardware polling or modify fan control.
 
 ## Use on another computer
