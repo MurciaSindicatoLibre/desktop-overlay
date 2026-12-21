@@ -1,0 +1,37 @@
+<stack id="hardware" direction="horizontal" fill="true" align="stretch" justify="space-between" padding="5%" gap="8%" background="#1a1a1a">
+  <stack id="leftColumn" direction="vertical" fill="true" align="stretch" justify="space-between" gap="4%">
+    <stack id="cpuLoadRow" direction="horizontal" align="center" justify="space-between" gap="2%">
+      <text id="cpuLoadLabel" size="14%" color="#e5e7eb">{{cpuLoadIcon}} {{cpuLoadLabel}}</text>
+      <text id="cpuLoadValue" size="15%" weight="semibold" align="end" color="#e5e7eb" visibleWhen="isNumeric(cpuLoad)">{{cpuLoad:0}} {{cpuLoadUnit}}</text>
+      <text id="cpuLoadMissing" size="15%" align="end" color="#9ca3af" visibleWhen="not isNumeric(cpuLoad)">—</text>
+    </stack>
+    <stack id="ramLoadRow" direction="horizontal" align="center" justify="space-between" gap="2%">
+      <text id="ramLoadLabel" size="14%" color="#e5e7eb">{{ramLoadIcon}} {{ramLoadLabel}}</text>
+      <text id="ramLoadValue" size="15%" weight="semibold" align="end" color="#e5e7eb" visibleWhen="isNumeric(ramLoad)">{{ramLoad:0}} {{ramLoadUnit}}</text>
+      <text id="ramLoadMissing" size="15%" align="end" color="#9ca3af" visibleWhen="not isNumeric(ramLoad)">—</text>
+    </stack>
+    <stack id="cpuTempRow" direction="horizontal" align="center" justify="space-between" gap="2%">
+      <text id="cpuTempLabel" size="14%" color="#e5e7eb">{{cpuTempIcon}} {{cpuTempLabel}}</text>
+      <text id="cpuTempValue" size="15%" weight="semibold" align="end" color="#86efac" visibleWhen="isNumeric(cpuTemp)">{{cpuTemp:0}} {{cpuTempUnit}}<style when="cpuTemp &gt;= cpuTempWarm" color="#fcd34d"/><style when="cpuTemp &gt;= cpuTempHot" color="#fca5a5"/></text>
+      <text id="cpuTempMissing" size="15%" align="end" color="#9ca3af" visibleWhen="not isNumeric(cpuTemp)">—</text>
+    </stack>
+  </stack>
+  <stack id="rightColumn" direction="vertical" fill="true" align="stretch" justify="space-between" gap="4%">
+    <stack id="gpuTempRow" direction="horizontal" align="center" justify="space-between" gap="2%">
+      <text id="gpuTempLabel" size="14%" color="#e5e7eb">{{gpuTempIcon}} {{gpuTempLabel}}</text>
+      <text id="gpuTempValue" size="15%" weight="semibold" align="end" color="#86efac" visibleWhen="isNumeric(gpuTemp)">{{gpuTemp:0}} {{gpuTempUnit}}<style when="gpuTemp &gt;= gpuTempWarm" color="#fcd34d"/><style when="gpuTemp &gt;= gpuTempHot" color="#fca5a5"/></text>
+      <text id="gpuTempMissing" size="15%" align="end" color="#9ca3af" visibleWhen="not isNumeric(gpuTemp)">—</text>
+    </stack>
+    <stack id="ssd1TempRow" direction="horizontal" align="center" justify="space-between" gap="2%">
+      <text id="ssd1TempLabel" size="14%" color="#e5e7eb">{{ssd1TempIcon}} {{ssd1TempLabel}}</text>
+      <text id="ssd1TempValue" size="15%" weight="semibold" align="end" color="#86efac" visibleWhen="isNumeric(ssd1Temp)">{{ssd1Temp:0}} {{ssd1TempUnit}}<style when="ssd1Temp &gt;= ssd1TempWarm" color="#fcd34d"/><style when="ssd1Temp &gt;= ssd1TempHot" color="#fca5a5"/></text>
+      <text id="ssd1TempMissing" size="15%" align="end" color="#9ca3af" visibleWhen="not isNumeric(ssd1Temp)">—</text>
+    </stack>
+    <stack id="ssd2TempRow" direction="horizontal" align="center" justify="space-between" gap="2%">
+      <text id="ssd2TempLabel" size="14%" color="#e5e7eb">{{ssd2TempIcon}} {{ssd2TempLabel}}</text>
+      <text id="ssd2TempValue" size="15%" weight="semibold" align="end" color="#86efac" visibleWhen="isNumeric(ssd2Temp)">{{ssd2Temp:0}} {{ssd2TempUnit}}<style when="ssd2Temp &gt;= ssd2TempWarm" color="#fcd34d"/><style when="ssd2Temp &gt;= ssd2TempHot" color="#fca5a5"/></text>
+      <text id="ssd2TempMissing" size="15%" align="end" color="#9ca3af" visibleWhen="not isNumeric(ssd2Temp)">—</text>
+    </stack>
+  </stack>
+</stack>
+
