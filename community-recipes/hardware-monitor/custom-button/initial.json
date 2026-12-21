@@ -1,0 +1,9 @@
+{
+  "cpuLoad": null, "cpuLoadIcon": "⚙", "cpuLoadLabel": "CPU", "cpuLoadUnit": "%",
+  "ramLoad": null, "ramLoadIcon": "▤", "ramLoadLabel": "RAM", "ramLoadUnit": "%",
+  "cpuTemp": null, "cpuTempIcon": "🌡︎", "cpuTempLabel": "CPU", "cpuTempUnit": "°C", "cpuTempWarm": 75, "cpuTempHot": 90,
+  "gpuTemp": null, "gpuTempIcon": "🖥︎", "gpuTempLabel": "GPU", "gpuTempUnit": "°C", "gpuTempWarm": 70, "gpuTempHot": 85,
+  "ssd1Temp": null, "ssd1TempIcon": "▰", "ssd1TempLabel": "SSD 1", "ssd1TempUnit": "°C", "ssd1TempWarm": 55, "ssd1TempHot": 65,
+  "ssd2Temp": null, "ssd2TempIcon": "▰", "ssd2TempLabel": "SSD 2", "ssd2TempUnit": "°C", "ssd2TempWarm": 55, "ssd2TempHot": 65
+}
+
